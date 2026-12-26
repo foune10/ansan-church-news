@@ -324,6 +324,10 @@
     align-items: center;
   }
 
+  .item-input.removable {
+    grid-template-columns: 28px 1fr 38px;
+  }
+
   .item-num {
     width: 28px;
     height: 28px;
@@ -336,6 +340,48 @@
     align-items: center;
     justify-content: center;
   }
+
+  .item-remove {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1;
+    width: 38px;
+    height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s, color 0.15s, transform 0.08s;
+  }
+
+  .item-remove:active { transform: scale(0.95); }
+
+  .add-item-btn {
+    margin-top: 8px;
+    width: 100%;
+    min-height: 44px;
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.08s, opacity 0.15s;
+  }
+
+  .add-item-btn .glyph { width: 16px; height: 16px; }
+  .add-item-btn:active { transform: scale(0.985); }
+  .add-item-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
 
   .actions {
     display: flex;
@@ -537,8 +583,8 @@
         </div>
 
         <div class="field">
-          <label>헌신 항목 (1, 2, 3)</label>
-          <div class="item-stack">
+          <label>헌신 항목</label>
+          <div class="item-stack" id="itemStack">
             <div class="item-input">
               <span class="item-num">1</span>
               <input id="item1" type="text" maxlength="40" placeholder="예: 매일 성경 읽기" enterkeyhint="next">
@@ -549,9 +595,13 @@
             </div>
             <div class="item-input">
               <span class="item-num">3</span>
-              <input id="item3" type="text" maxlength="40" placeholder="예: 복음 전파와 기도" enterkeyhint="done">
+              <input id="item3" type="text" maxlength="40" placeholder="예: 복음 전파와 기도" enterkeyhint="next">
             </div>
           </div>
+          <button type="button" class="add-item-btn" id="addItemBtn">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            <span id="addItemBtnLabel">헌신 항목 추가</span>
+          </button>
         </div>
 
         <div class="actions">
@@ -593,6 +643,10 @@
       <path d="M12 3v12"></path>
       <path d="M7 10l5 5 5-5"></path>
       <path d="M5 20h14"></path>
+    </symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14"></path>
+      <path d="M5 12h14"></path>
     </symbol>
   </defs>
 </svg>
@@ -669,9 +723,10 @@
   const groupInput = $("groupInput");
   const yearInput = $("yearInput");
   const nameInput = $("nameInput");
-  const item1 = $("item1");
-  const item2 = $("item2");
-  const item3 = $("item3");
+  const itemStack = $("itemStack");
+  const addItemBtn = $("addItemBtn");
+  const addItemBtnLabel = $("addItemBtnLabel");
+  const MAX_ITEMS = 10;
 
   const statusBox = $("statusBox");
   const saveStatusLine = $("saveStatusLine");
@@ -695,10 +750,69 @@
     return url;
   }
 
+  /* ───────────────────────── 헌신 항목 입력란 (추가·삭제) ───────────────────────── */
+
+  function getItemInputs() {
+    return Array.from(itemStack.querySelectorAll('input[type="text"]'));
+  }
+
+  function refreshItemNumbers() {
+    const rows = Array.from(itemStack.querySelectorAll(".item-input"));
+    rows.forEach(function (row, idx) {
+      const num = row.querySelector(".item-num");
+      if (num) num.textContent = String(idx + 1);
+      const del = row.querySelector(".item-remove");
+      if (del) del.setAttribute("aria-label", "항목 " + (idx + 1) + " 삭제");
+    });
+    addItemBtn.disabled = rows.length >= MAX_ITEMS;
+    addItemBtnLabel.textContent = rows.length >= MAX_ITEMS
+      ? "최대 " + MAX_ITEMS + "개까지 추가됨"
+      : "헌신 항목 추가";
+  }
+
+  function addItemInput() {
+    const count = getItemInputs().length;
+    if (count >= MAX_ITEMS) return;
+
+    const row = document.createElement("div");
+    row.className = "item-input removable";
+
+    const num = document.createElement("span");
+    num.className = "item-num";
+    num.textContent = String(count + 1);
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.maxLength = 40;
+    input.placeholder = "헌신 항목 " + (count + 1);
+    input.setAttribute("enterkeyhint", "next");
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "item-remove";
+    del.setAttribute("aria-label", "항목 " + (count + 1) + " 삭제");
+    del.textContent = "×";
+    del.addEventListener("click", function () {
+      const prevIdx = getItemInputs().indexOf(input);
+      row.remove();
+      refreshItemNumbers();
+      renderPreview();
+      const inputs = getItemInputs();
+      const target = inputs[Math.min(prevIdx, inputs.length - 1)];
+      if (target) target.focus();
+    });
+
+    row.append(num, input, del);
+    itemStack.appendChild(row);
+    refreshItemNumbers();
+    renderPreview();
+    input.focus();
+  }
+
   /* ───────────────────────── 폼 데이터 ───────────────────────── */
 
   function getFormData() {
-    const items = [item1.value.trim(), item2.value.trim(), item3.value.trim()].filter(Boolean);
+    const items = getItemInputs().map(function (el) { return el.value.trim(); }).filter(Boolean);
     return {
       group: groupInput.value.trim().replace(/\s+/g, " "),
       year: (yearInput.value.trim() || "2027").replace(/[^0-9]/g, "").slice(0, 4) || "2027",
@@ -842,7 +956,7 @@
       c.font = '600 ' + font1 + 'px ' + FONT_SERIF;
     }
 
-    if (joined.length <= 24) {
+    if (joined.length <= 24 && itemsArr.length <= 3) {
       // 짧을 때: 요청 문구 그대로 2줄
       c.fillStyle = t.ink;
       c.fillText(line1, W / 2, H * 0.43);
@@ -874,8 +988,8 @@
 
       c.fillStyle = t.ink;
       c.fillText(suffix, startX, H * 0.56);
-    } else {
-      // 길 때: 항목별 정리 배치
+    } else if (itemsArr.length <= 3) {
+      // 길 때(1~3개): 항목별 정리 배치
       c.fillStyle = t.ink;
       c.fillText(line1, W / 2, H * 0.34);
 
@@ -913,6 +1027,80 @@
 
       const endY = Math.min(startY + boxH + 46, H - 205);
       c.font = '700 56px ' + FONT_SERIF;
+      c.fillStyle = t.ink;
+      c.fillText("헌신 합니다.", W / 2, endY);
+    } else {
+      // 4개 이상: 항목 수에 맞춰 행 높이·글자 크기 자동 축소,
+      // 6개 이상은 2열 그리드로 배치해 ‘헌신 합니다.’·하단 날짜와 겹치지 않게 함
+      c.fillStyle = t.ink;
+      c.font = '600 ' + font1 + 'px ' + FONT_SERIF;
+      c.fillText(line1, W / 2, H * 0.30);
+
+      c.font = '600 34px ' + FONT_SERIF;
+      c.fillStyle = t.sub;
+      c.fillText(data.year + "년", W / 2, H * 0.385);
+
+      const useTwoCol = itemsArr.length >= 6;
+      const rowsCount = useTwoCol ? Math.ceil(itemsArr.length / 2) : itemsArr.length;
+      const rowH = rowsCount <= 3 ? 74 : rowsCount === 4 ? 62 : 54;
+      const boxW = W - 280;
+      const boxX = 140;
+      const boxTop = H * 0.45;
+      const boxH = rowsCount * rowH + 32;
+      const padY = 16;
+
+      c.fillStyle = t.chipBg;
+      c.beginPath();
+      if (c.roundRect) {
+        c.roundRect(boxX, boxTop, boxW, boxH, 18);
+      } else {
+        c.rect(boxX, boxTop, boxW, boxH);
+      }
+      c.fill();
+
+      function fitItemLabel(label, maxW, startFont, minFont) {
+        let f = startFont;
+        c.font = '700 ' + f + 'px ' + FONT_SERIF;
+        while (c.measureText(label).width > maxW && f > minFont) {
+          f -= 2;
+          c.font = '700 ' + f + 'px ' + FONT_SERIF;
+        }
+        let text = label;
+        if (c.measureText(text).width > maxW) {
+          while (text.length > 1 && c.measureText(text + "…").width > maxW) {
+            text = text.slice(0, -1);
+          }
+          text = text.replace(/\s+$/, "") + "…";
+        }
+        return text;
+      }
+
+      c.fillStyle = t.accent;
+      if (useTwoCol) {
+        const padX = 36;
+        const gapX = 40;
+        const colW = (boxW - padX * 2 - gapX) / 2;
+        const colX = [boxX + padX, boxX + padX + colW + gapX];
+        c.textAlign = "left";
+        itemsArr.forEach(function (it, idx) {
+          const col = idx < rowsCount ? 0 : 1;
+          const r = col === 0 ? idx : idx - rowsCount;
+          const label = fitItemLabel((idx + 1) + ". " + it, colW - 20, 36, 16);
+          const y = boxTop + padY + rowH / 2 + r * rowH;
+          c.fillText(label, colX[col] + (colW - c.measureText(label).width) / 2, y);
+        });
+      } else {
+        c.textAlign = "center";
+        itemsArr.forEach(function (it, idx) {
+          const label = fitItemLabel((idx + 1) + ". " + it, boxW - 100, rowsCount <= 4 ? 38 : 34, 18);
+          const y = boxTop + padY + rowH / 2 + idx * rowH;
+          c.fillText(label, W / 2, y);
+        });
+      }
+
+      const endY = Math.min(boxTop + boxH + 48, H - 210);
+      c.textAlign = "center";
+      c.font = '700 52px ' + FONT_SERIF;
       c.fillStyle = t.ink;
       c.fillText("헌신 합니다.", W / 2, endY);
     }
@@ -1084,7 +1272,8 @@
       setLine(saveStatusLine, saveStatusBadge, saveStatusText, "확인", "헌신 항목을 1개 이상 입력해 주세요.", "err");
       uploadStatusLine.hidden = true;
       statusBox.hidden = false;
-      item1.focus();
+      var firstItem = getItemInputs()[0];
+      if (firstItem) firstItem.focus();
       return false;
     }
     return true;
@@ -1222,9 +1411,12 @@
     });
   });
 
-  [groupInput, yearInput, nameInput, item1, item2, item3].forEach(function (el) {
+  [groupInput, yearInput, nameInput].forEach(function (el) {
     el.addEventListener("input", renderPreview);
   });
+  itemStack.addEventListener("input", renderPreview);
+  addItemBtn.addEventListener("click", addItemInput);
+  refreshItemNumbers();
 
   // 첫 그리기 → 웹폰트 준비되면 다시 그리기
   renderPreview();
