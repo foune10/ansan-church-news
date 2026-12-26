@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 헌신서 · 안산교회</title>
+<meta name="description" content="소속·이름·헌신 항목을 입력하면 1920×1080 가로 헌신서 이미지가 만들어집니다. 휴대폰 갤러리에 저장하고 안산교회 취합에 함께해요.">
+<meta name="theme-color" content="#F3ECE0">
+
+<!-- 카카오톡·SNS 링크 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="안산교회 2027 헌신서">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://foune10.github.io/ansan-church-news/dedication/">
+<meta property="og:title" content="2027 헌신서 · 안산교회">
+<meta property="og:description" content="소속·이름·헌신 항목 3가지를 입력하면 1920×1080 가로 헌신서 이미지가 만들어집니다. 저장하고 안산교회 취합에 함께해요.">
+<meta property="og:image" content="https://foune10.github.io/ansan-church-news/dedication/og-image.png">
+<meta property="og:image:secure_url" content="https://foune10.github.io/ansan-church-news/dedication/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 헌신서 예시 이미지 — 안산교회 2-1소그룹 김영일 형제는 2027년 헌신 합니다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 헌신서 · 안산교회">
+<meta name="twitter:description" content="소속·이름·헌신 항목 3가지를 입력하면 가로 헌신서 이미지가 만들어집니다.">
+<meta name="twitter:image" content="https://foune10.github.io/ansan-church-news/dedication/og-image.png">
+
+<!-- 웹폰트: Hahmlet(명조) · Pretendard(고딕) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+  :root {
+    --bg: #F3ECE0;
+    --surface: #FFFBF4;
+    --surface-2: #EAE1D1;
+    --ink: #241F19;
+    --muted: #6E6254;
+    --line: #DDD2C0;
+    --accent: #8C6A2F;
+    --accent-ink: #FFFDF8;
+    --accent-soft: rgba(140, 106, 47, 0.12);
+    --danger: #A63A32;
+    --ok: #2F6B46;
+    --ok-soft: rgba(47, 107, 70, 0.12);
+    --warn-soft: rgba(140, 106, 47, 0.10);
+    --shadow: 0 10px 28px rgba(48, 36, 18, 0.10);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181F;
+      --surface: #1E222B;
+      --surface-2: #272C38;
+      --ink: #F2ECE1;
+      --muted: #AEA493;
+      --line: #313744;
+      --accent: #CFA65B;
+      --accent-ink: #17140E;
+      --accent-soft: rgba(207, 166, 91, 0.16);
+      --danger: #E07066;
+      --ok: #8ED0A6;
+      --ok-soft: rgba(142, 208, 166, 0.14);
+      --warn-soft: rgba(207, 166, 91, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-family: "Hahmlet", "Noto Serif KR", serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .brand .sub {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .church-chip {
+    font-size: 12.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 820px) {
+    .main-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
+    .preview-col {
+      position: sticky;
+      top: 16px;
+    }
+  }
+
+  .preview-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .canvas-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FAF5EB;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+  }
+
+  #previewCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .theme-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .theme-swatches {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .swatch {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .swatch .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.18);
+  }
+
+  .swatch.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .size-note {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .field {
+    margin-bottom: 13px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 112px;
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+
+  .field-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 104px;
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+
+  @media (max-width: 380px) {
+    .field-row { grid-template-columns: 1fr 96px; }
+    .field-row-2 { grid-template-columns: 1fr 88px; }
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px; /* iOS 자동 확대 방지 */
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  input::placeholder { color: var(--muted); opacity: 0.65; }
+
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 3px;
+    min-height: 44px;
+  }
+
+  .seg button {
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .seg button.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .item-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item-input {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .item-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    border: 0;
+    border-radius: 12px;
+    min-height: 50px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.08s, opacity 0.15s, background 0.15s;
+  }
+
+  .btn:active { transform: scale(0.985); }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .glyph {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .status-box {
+    margin-top: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .status-box[hidden] { display: none; }
+
+  .status-line {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+  }
+
+  .status-line[hidden] { display: none; }
+
+  .status-badge {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-top: 1px;
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--line);
+  }
+
+  .status-line.ok .status-badge { color: var(--ok); border-color: var(--ok); }
+  .status-line.err .status-badge { color: var(--danger); border-color: var(--danger); }
+
+  .status-line.err .status-text { color: var(--danger); }
+
+  .status-box.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .status-box.warn { border-color: var(--accent); background: var(--warn-soft); }
+
+  .link-btn {
+    align-self: flex-start;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .link-btn[hidden] { display: none; }
+
+  .helper {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .footer-note {
+    margin: 22px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .noscript {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>2027 헌신서</h1>
+      <span class="sub">가로 이미지 만들기</span>
+    </div>
+    <span class="church-chip">안산교회</span>
+  </header>
+
+  <noscript>
+    <div class="noscript">이 페이지는 자바스크립트가 필요합니다. 카카오톡 또는 브라우저의 ‘다른 브라우저로 열기’로 다시 열어 주세요.</div>
+  </noscript>
+
+  <main class="main-grid">
+    <div class="preview-col">
+      <div class="preview-card">
+        <div class="canvas-frame">
+          <canvas id="previewCanvas" width="1920" height="1080" aria-label="헌신서 가로 이미지 미리보기"></canvas>
+        </div>
+        <div class="theme-row">
+          <div class="theme-swatches" role="radiogroup" aria-label="배경 테마">
+            <button type="button" class="swatch active" data-theme="ivory" aria-pressed="true">
+              <span class="dot" style="background:#FAF4E8"></span>한지 금박
+            </button>
+            <button type="button" class="swatch" data-theme="navy" aria-pressed="false">
+              <span class="dot" style="background:#17243A"></span>네이비 골드
+            </button>
+            <button type="button" class="swatch" data-theme="olive" aria-pressed="false">
+              <span class="dot" style="background:#26362D"></span>올리브 린넨
+            </button>
+          </div>
+          <span class="size-note">1920 × 1080 가로</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-col">
+      <form class="form-card" id="pledgeForm" autocomplete="off" novalidate>
+        <div class="field-row-2">
+          <div>
+            <label for="groupInput">소속</label>
+            <input id="groupInput" type="text" maxlength="40" value="" placeholder="예: 안산교회 2-1소그룹" enterkeyhint="next">
+          </div>
+          <div>
+            <label for="yearInput">연도</label>
+            <input id="yearInput" type="number" inputmode="numeric" value="2027" min="2025" max="2035">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="nameInput">이름</label>
+            <input id="nameInput" type="text" maxlength="20" value="" placeholder="예: 김영일" enterkeyhint="next">
+          </div>
+          <div>
+            <label>구분</label>
+            <div class="seg" role="radiogroup" aria-label="형제 자매 구분">
+              <button type="button" class="active" data-role="형제" aria-pressed="true">형제</button>
+              <button type="button" data-role="자매" aria-pressed="false">자매</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>헌신 항목 (1, 2, 3)</label>
+          <div class="item-stack">
+            <div class="item-input">
+              <span class="item-num">1</span>
+              <input id="item1" type="text" maxlength="40" placeholder="예: 매일 성경 읽기" enterkeyhint="next">
+            </div>
+            <div class="item-input">
+              <span class="item-num">2</span>
+              <input id="item2" type="text" maxlength="40" placeholder="예: 소그룹·주일 참석" enterkeyhint="next">
+            </div>
+            <div class="item-input">
+              <span class="item-num">3</span>
+              <input id="item3" type="text" maxlength="40" placeholder="예: 복음 전파와 기도" enterkeyhint="done">
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+            <span id="saveBtnLabel">헌신서 저장 및 제출</span>
+          </button>
+        </div>
+
+        <div class="status-box" id="statusBox" hidden>
+          <div class="status-line" id="saveStatusLine" hidden>
+            <span class="status-badge" id="saveStatusBadge">저장</span>
+            <span class="status-text" id="saveStatusText"></span>
+          </div>
+          <div class="status-line" id="uploadStatusLine" hidden>
+            <span class="status-badge" id="uploadStatusBadge">취합</span>
+            <span class="status-text" id="uploadStatusText"></span>
+          </div>
+          <button type="button" class="link-btn" id="redownloadBtn" hidden>이미지 파일로 다시 받기</button>
+        </div>
+
+        <p class="helper">
+          버튼을 누르면 1920×1080 가로 헌신서 이미지가 만들어집니다. 휴대폰에서는 공유 시트가 열리니 <strong>‘이미지 저장’</strong>을 고르면 갤러리에 저장되고, 동시에 입력 내용과 이미지가 안산교회 취합 표로 전송됩니다.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <p class="footer-note">
+    2027 헌신서 · 안산교회<br>
+    전송된 내용은 안산교회 헌신서 취합 표에만 저장됩니다.
+  </p>
+</div>
+
+<!-- SVG 아이콘 정의 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-download" viewBox="0 0 24 24">
+      <path d="M12 3v12"></path>
+      <path d="M7 10l5 5 5-5"></path>
+      <path d="M5 20h14"></path>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 연동 설정 (APPS_SCRIPT_URL 한 줄 수정) -->
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ───────────────────────── 테마 · 그리기 ───────────────────────── */
+
+  const THEMES = {
+    ivory: {
+      bgTop: "#FBF7EE",
+      bgBottom: "#F0E6D3",
+      borderOuter: "#B8934F",
+      borderInner: "#D6BE8E",
+      eyebrow: "#8B6930",
+      ink: "#231E17",
+      sub: "#5A4E3F",
+      accent: "#8C6A2F",
+      date: "#7B6D59",
+      watermark: "rgba(140, 106, 47, 0.055)",
+      cardGlow: "rgba(255, 255, 255, 0.65)",
+      chipBg: "rgba(140, 106, 47, 0.10)"
+    },
+    navy: {
+      bgTop: "#1C2D47",
+      bgBottom: "#0F1A2B",
+      borderOuter: "#D5B16A",
+      borderInner: "#7F6A42",
+      eyebrow: "#DFBE7D",
+      ink: "#F8F3E8",
+      sub: "#D8D0C0",
+      accent: "#E3C17B",
+      date: "#A7B0C0",
+      watermark: "rgba(213, 177, 106, 0.07)",
+      cardGlow: "rgba(227, 193, 123, 0.10)",
+      chipBg: "rgba(227, 193, 123, 0.14)"
+    },
+    olive: {
+      bgTop: "#2E4035",
+      bgBottom: "#1C2821",
+      borderOuter: "#C9AE74",
+      borderInner: "#6E7F6E",
+      eyebrow: "#D8BE87",
+      ink: "#F7F3EA",
+      sub: "#D4DBD2",
+      accent: "#DEC288",
+      date: "#A5B0A4",
+      watermark: "rgba(201, 174, 116, 0.07)",
+      cardGlow: "rgba(222, 194, 136, 0.09)",
+      chipBg: "rgba(222, 194, 136, 0.13)"
+    }
+  };
+
+  const FONT_SERIF = '"Hahmlet", "Noto Serif KR", "Nanum Myeongjo", serif';
+  const FONT_SANS = '"Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+
+  let currentTheme = "ivory";
+  let currentRole = "형제";
+  let fontsReady = false;
+  let busy = false;
+  let lastDataUrl = "";
+
+  const $ = function (id) { return document.getElementById(id); };
+  const canvas = $("previewCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const groupInput = $("groupInput");
+  const yearInput = $("yearInput");
+  const nameInput = $("nameInput");
+  const item1 = $("item1");
+  const item2 = $("item2");
+  const item3 = $("item3");
+
+  const statusBox = $("statusBox");
+  const saveStatusLine = $("saveStatusLine");
+  const saveStatusBadge = $("saveStatusBadge");
+  const saveStatusText = $("saveStatusText");
+  const uploadStatusLine = $("uploadStatusLine");
+  const uploadStatusBadge = $("uploadStatusBadge");
+  const uploadStatusText = $("uploadStatusText");
+  const redownloadBtn = $("redownloadBtn");
+  const saveBtn = $("saveBtn");
+  const saveBtnLabel = $("saveBtnLabel");
+  const form = $("pledgeForm");
+
+  /* ───────────────────────── 설정 ───────────────────────── */
+
+  function getAppsScriptUrl() {
+    const cfg = window.DEDICATION_CONFIG || {};
+    const url = String(cfg.APPS_SCRIPT_URL || "").trim();
+    if (!url) return "";
+    if (!/^https:\/\//i.test(url)) return "";
+    return url;
+  }
+
+  /* ───────────────────────── 폼 데이터 ───────────────────────── */
+
+  function getFormData() {
+    const items = [item1.value.trim(), item2.value.trim(), item3.value.trim()].filter(Boolean);
+    return {
+      group: groupInput.value.trim().replace(/\s+/g, " "),
+      year: (yearInput.value.trim() || "2027").replace(/[^0-9]/g, "").slice(0, 4) || "2027",
+      name: nameInput.value.trim().replace(/\s+/g, " "),
+      role: currentRole,
+      items: items,
+      theme: currentTheme
+    };
+  }
+
+  function buildPhrase(data) {
+    const items = data.items.length ? data.items.join(", ") : "1, 2, 3";
+    return data.group + " " + data.name + " " + data.role + "는 " + data.year + "년 " + items + " 헌신 합니다.";
+  }
+
+  function todayKorean() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = d.getMonth() + 1;
+    const day = d.getDate();
+    return y + ". " + String(m).padStart(2, "0") + ". " + String(day).padStart(2, "0");
+  }
+
+  /* ───────────────────────── 캔버스 그리기 (미니앱과 동일 감성) ───────────────────────── */
+
+  function drawCornerOrnament(c, x, y, sx, sy, color) {
+    c.save();
+    c.translate(x, y);
+    c.scale(sx, sy);
+    c.strokeStyle = color;
+    c.lineWidth = 3;
+    c.beginPath();
+    c.moveTo(0, 44);
+    c.lineTo(0, 0);
+    c.lineTo(44, 0);
+    c.stroke();
+
+    c.lineWidth = 1.8;
+    c.beginPath();
+    c.moveTo(12, 30);
+    c.lineTo(12, 12);
+    c.lineTo(30, 12);
+    c.stroke();
+
+    c.fillStyle = color;
+    c.beginPath();
+    c.arc(0, 0, 5, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
+
+  function drawCertificate(targetCanvas, data) {
+    const c = targetCanvas.getContext("2d");
+    const W = targetCanvas.width;
+    const H = targetCanvas.height;
+    const t = THEMES[data.theme] || THEMES.ivory;
+
+    // 1. 배경 그라데이션
+    const bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, t.bgTop);
+    bg.addColorStop(1, t.bgBottom);
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
+
+    // 2. 가운데 은은한 빛
+    const rad = c.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H * 0.45, W * 0.52);
+    rad.addColorStop(0, t.cardGlow);
+    rad.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = rad;
+    c.fillRect(0, 0, W, H);
+
+    // 3. 연도 워터마크
+    c.save();
+    c.font = '700 420px ' + FONT_SERIF;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillStyle = t.watermark;
+    c.fillText(data.year, W / 2, H * 0.52);
+    c.restore();
+
+    // 4. 이중 테두리 + 모서리 장식
+    c.save();
+    c.strokeStyle = t.borderOuter;
+    c.lineWidth = 4;
+    c.strokeRect(56, 56, W - 112, H - 112);
+
+    c.strokeStyle = t.borderInner;
+    c.lineWidth = 1.8;
+    c.strokeRect(76, 76, W - 152, H - 152);
+
+    drawCornerOrnament(c, 56, 56, 1, 1, t.borderOuter);
+    drawCornerOrnament(c, W - 56, 56, -1, 1, t.borderOuter);
+    drawCornerOrnament(c, 56, H - 56, 1, -1, t.borderOuter);
+    drawCornerOrnament(c, W - 56, H - 56, -1, -1, t.borderOuter);
+    c.restore();
+
+    // 5. 윗 제목
+    c.save();
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillStyle = t.eyebrow;
+    c.font = '600 32px ' + FONT_SANS;
+    c.fillText(data.year + "년  ·  헌 신 서", W / 2, 198);
+
+    c.strokeStyle = t.borderOuter;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(W / 2 - 120, 238);
+    c.lineTo(W / 2 - 18, 238);
+    c.moveTo(W / 2 + 18, 238);
+    c.lineTo(W / 2 + 120, 238);
+    c.stroke();
+    c.fillStyle = t.borderOuter;
+    c.beginPath();
+    c.moveTo(W / 2, 230);
+    c.lineTo(W / 2 + 8, 238);
+    c.lineTo(W / 2, 246);
+    c.lineTo(W / 2 - 8, 238);
+    c.closePath();
+    c.fill();
+    c.restore();
+
+    // 6. 헌신 문구
+    const groupText = data.group || "안산교회 2-1소그룹";
+    const nameText = data.name || "김영일";
+    const line1 = groupText + " " + nameText + " " + data.role + "는";
+    const isPlaceholder = data.items.length === 0;
+    const itemsArr = isPlaceholder ? ["1", "2", "3"] : data.items;
+    const joined = itemsArr.join(", ");
+    const inlineLine2 = data.year + "년 " + joined + " 헌신 합니다.";
+
+    c.save();
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+
+    // 첫 줄: 자동 크기 맞춤
+    let font1 = 58;
+    c.font = '600 ' + font1 + 'px ' + FONT_SERIF;
+    while (c.measureText(line1).width > W - 260 && font1 > 34) {
+      font1 -= 2;
+      c.font = '600 ' + font1 + 'px ' + FONT_SERIF;
+    }
+
+    if (joined.length <= 24) {
+      // 짧을 때: 요청 문구 그대로 2줄
+      c.fillStyle = t.ink;
+      c.fillText(line1, W / 2, H * 0.43);
+
+      let font2 = 66;
+      c.font = '700 ' + font2 + 'px ' + FONT_SERIF;
+      while (c.measureText(inlineLine2).width > W - 240 && font2 > 36) {
+        font2 -= 2;
+        c.font = '700 ' + font2 + 'px ' + FONT_SERIF;
+      }
+
+      const prefix = data.year + "년 ";
+      const mid = joined;
+      const suffix = " 헌신 합니다.";
+      const wPrefix = c.measureText(prefix).width;
+      const wMid = c.measureText(mid).width;
+      const wSuffix = c.measureText(suffix).width;
+      const totalW = wPrefix + wMid + wSuffix;
+      let startX = (W - totalW) / 2;
+      c.textAlign = "left";
+
+      c.fillStyle = t.ink;
+      c.fillText(prefix, startX, H * 0.56);
+      startX += wPrefix;
+
+      c.fillStyle = isPlaceholder ? t.sub : t.accent;
+      c.fillText(mid, startX, H * 0.56);
+      startX += wMid;
+
+      c.fillStyle = t.ink;
+      c.fillText(suffix, startX, H * 0.56);
+    } else {
+      // 길 때: 항목별 정리 배치
+      c.fillStyle = t.ink;
+      c.fillText(line1, W / 2, H * 0.34);
+
+      c.font = '600 36px ' + FONT_SERIF;
+      c.fillStyle = t.sub;
+      c.fillText(data.year + "년", W / 2, H * 0.43);
+
+      const boxW = W - 360;
+      const boxX = 180;
+      const startY = H * 0.50;
+      const rowH = itemsArr.length === 1 ? 82 : itemsArr.length === 2 ? 78 : 70;
+      const boxH = itemsArr.length * rowH + 30;
+
+      c.fillStyle = t.chipBg;
+      c.beginPath();
+      if (c.roundRect) {
+        c.roundRect(boxX, startY - 18, boxW, boxH, 18);
+      } else {
+        c.rect(boxX, startY - 18, boxW, boxH);
+      }
+      c.fill();
+
+      c.fillStyle = t.accent;
+      itemsArr.forEach(function (it, idx) {
+        const y = startY + 28 + idx * rowH;
+        let f = 40;
+        const label = (idx + 1) + ". " + it;
+        c.font = '700 ' + f + 'px ' + FONT_SERIF;
+        while (c.measureText(label).width > boxW - 80 && f > 26) {
+          f -= 2;
+          c.font = '700 ' + f + 'px ' + FONT_SERIF;
+        }
+        c.fillText(label, W / 2, y);
+      });
+
+      const endY = Math.min(startY + boxH + 46, H - 205);
+      c.font = '700 56px ' + FONT_SERIF;
+      c.fillStyle = t.ink;
+      c.fillText("헌신 합니다.", W / 2, endY);
+    }
+    c.restore();
+
+    // 7. 아래 날짜 · 소속
+    c.save();
+    c.strokeStyle = t.borderInner;
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(W / 2 - 200, H - 158);
+    c.lineTo(W / 2 + 200, H - 158);
+    c.stroke();
+
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillStyle = t.date;
+    c.font = '500 26px ' + FONT_SANS;
+    c.fillText(todayKorean() + "   ·   " + groupText, W / 2, H - 118);
+    c.restore();
+  }
+
+  function renderPreview() {
+    drawCertificate(canvas, getFormData());
+  }
+
+  /* ───────────────────────── 웹폰트 준비 ───────────────────────── */
+
+  function ensureFonts() {
+    if (!document.fonts || !document.fonts.load) {
+      fontsReady = true;
+      return Promise.resolve();
+    }
+    const probes = [
+      ['600 58px "Hahmlet"', '헌신서 형제 자매 2027년'],
+      ['700 66px "Hahmlet"', '헌신 합니다 2027년'],
+      ['700 40px "Hahmlet"', '매일 성경 읽기 소그룹 주일 참석 복음 전파와 기도'],
+      ['600 32px "Pretendard"', '년 헌신서'],
+      ['500 26px "Pretendard"', '2027. 12. 27 · 안산교회 2-1소그룹']
+    ];
+    return Promise.all(probes.map(function (p) {
+      return document.fonts.load(p[0], p[1]).catch(function () {});
+    })).then(function () {
+      return document.fonts.ready;
+    }).catch(function () {}).then(function () {
+      fontsReady = true;
+      renderPreview();
+    });
+  }
+
+  /* ───────────────────────── 저장 / 제출 ───────────────────────── */
+
+  function sanitizeFilenamePart(s) {
+    return String(s || "").replace(/[\/\\:*?"<>|\u0000-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function buildFilename(data) {
+    return "헌신서_" + data.year + "_" + sanitizeFilenamePart(data.name) + "_" + sanitizeFilenamePart(data.group) + ".png";
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    const parts = dataUrl.split(",");
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : "image/png";
+    const bin = atob(parts[1]);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  function dataUrlToFile(dataUrl, filename) {
+    const blob = dataUrlToBlob(dataUrl);
+    try {
+      return new File([blob], filename, { type: "image/png", lastModified: Date.now() });
+    } catch (e) {
+      blob.name = filename;
+      return blob;
+    }
+  }
+
+  function canShareFile(file) {
+    try {
+      return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function triggerDownload(dataUrl, filename) {
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function setLine(lineEl, badgeEl, textEl, badge, text, tone) {
+    lineEl.hidden = false;
+    lineEl.className = "status-line" + (tone ? " " + tone : "");
+    badgeEl.textContent = badge;
+    textEl.textContent = text;
+  }
+
+  async function sendToDrive(data, filename, dataUrl) {
+    const url = getAppsScriptUrl();
+    if (!url) return { linked: false };
+
+    const payload = {
+      createdAt: new Date().toISOString(),
+      year: data.year,
+      group: data.group,
+      name: data.name,
+      role: data.role,
+      items: data.items,
+      item1: data.items[0] || "",
+      item2: data.items[1] || "",
+      item3: data.items[2] || "",
+      phrase: buildPhrase(data),
+      theme: data.theme,
+      fileName: filename,
+      imageBase64: dataUrl.split(",")[1] || ""
+    };
+
+    const controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const timer = controller ? setTimeout(function () { controller.abort(); }, 45000) : null;
+
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow",
+        signal: controller ? controller.signal : undefined
+      });
+      const text = await res.text();
+      let json = null;
+      try { json = JSON.parse(text); } catch (e) {}
+      if (res.ok && json && json.ok) {
+        return { linked: true, ok: true, fileUrl: json.fileUrl || "" };
+      }
+      return { linked: true, ok: false, error: (json && json.error) || ("HTTP " + res.status) };
+    } catch (err) {
+      const reason = (err && err.name === "AbortError") ? "시간 초과" : "네트워크 오류";
+      return { linked: true, ok: false, error: reason };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function validate(data) {
+    if (!data.group) {
+      setLine(saveStatusLine, saveStatusBadge, saveStatusText, "확인", "소속을 입력해 주세요.", "err");
+      uploadStatusLine.hidden = true;
+      statusBox.hidden = false;
+      groupInput.focus();
+      return false;
+    }
+    if (!data.name) {
+      setLine(saveStatusLine, saveStatusBadge, saveStatusText, "확인", "이름을 입력해 주세요.", "err");
+      uploadStatusLine.hidden = true;
+      statusBox.hidden = false;
+      nameInput.focus();
+      return false;
+    }
+    if (!data.items.length) {
+      setLine(saveStatusLine, saveStatusBadge, saveStatusText, "확인", "헌신 항목을 1개 이상 입력해 주세요.", "err");
+      uploadStatusLine.hidden = true;
+      statusBox.hidden = false;
+      item1.focus();
+      return false;
+    }
+    return true;
+  }
+
+  async function handleSave() {
+    if (busy) return;
+    const data = getFormData();
+    if (!validate(data)) return;
+
+    busy = true;
+    saveBtn.disabled = true;
+    saveBtnLabel.textContent = "만드는 중…";
+
+    statusBox.hidden = false;
+    statusBox.className = "status-box";
+    redownloadBtn.hidden = true;
+    uploadStatusLine.hidden = true;
+    setLine(saveStatusLine, saveStatusBadge, saveStatusText, "저장", "헌신서 이미지를 만드는 중…", "");
+
+    try {
+      // 폰트가 아직이면 잠깐 기다려 선명하게 그립니다.
+      if (!fontsReady) {
+        await Promise.race([
+          ensureFonts(),
+          new Promise(function (resolve) { setTimeout(resolve, 2500); })
+        ]);
+      }
+
+      // 1920×1080 PNG 생성 (동기: 공유 시트 호출에 사용자 동작 유지)
+      const off = document.createElement("canvas");
+      off.width = 1920;
+      off.height = 1080;
+      drawCertificate(off, data);
+
+      const dataUrl = off.toDataURL("image/png");
+      const filename = buildFilename(data);
+      const file = dataUrlToFile(dataUrl, filename);
+      lastDataUrl = dataUrl;
+      redownloadBtn.hidden = false;
+
+      // ① 구글 드라이브·시트 전송은 곧바로 시작 (공유 결과와 무관하게 진행)
+      const linked = !!getAppsScriptUrl();
+      const uploadPromise = sendToDrive(data, filename, dataUrl);
+      if (linked) {
+        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "구글 드라이브로 전송 중…", "");
+      }
+
+      // ② 이미지 저장: Web Share API 우선 → 미지원 시 다운로드
+      let tone = "ok";
+      let saveMsg = "";
+      if (canShareFile(file)) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "2027 헌신서",
+            text: buildPhrase(data)
+          });
+          saveMsg = "공유 시트에서 ‘이미지 저장’을 고르셨다면 갤러리에 저장되었습니다.";
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            saveMsg = "공유를 취소했습니다. 아래 ‘이미지 파일로 다시 받기’로 저장할 수 있어요.";
+            tone = "warn";
+          } else {
+            triggerDownload(dataUrl, filename);
+            saveMsg = "공유 시트를 열지 못해 이미지 파일로 내려받았습니다. 갤러리·다운로드 폴더를 확인해 주세요.";
+            tone = "warn";
+          }
+        }
+      } else {
+        triggerDownload(dataUrl, filename);
+        saveMsg = "이미지 파일을 내려받았습니다. 갤러리·다운로드 폴더를 확인해 주세요.";
+      }
+      setLine(saveStatusLine, saveStatusBadge, saveStatusText, "저장", saveMsg, tone);
+
+      // ③ 전송 결과
+      const up = await uploadPromise;
+      if (!up.linked) {
+        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "연동 전 — 이미지 저장만 완료됨", "warn");
+        statusBox.className = "status-box warn";
+      } else if (up.ok) {
+        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "구글 드라이브·취합 표에 저장되었습니다.", "ok");
+        statusBox.className = "status-box ok";
+      } else {
+        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "전송 실패(" + up.error + ") — 이미지는 저장되었습니다. 잠시 후 다시 시도해 주세요.", "err");
+        statusBox.className = "status-box warn";
+      }
+    } catch (err) {
+      setLine(saveStatusLine, saveStatusBadge, saveStatusText, "오류", "이미지를 만들지 못했습니다: " + (err && err.message ? err.message : err), "err");
+      uploadStatusLine.hidden = true;
+      statusBox.className = "status-box warn";
+    } finally {
+      busy = false;
+      saveBtn.disabled = false;
+      saveBtnLabel.textContent = "헌신서 저장 및 제출";
+    }
+  }
+
+  /* ───────────────────────── 이벤트 ───────────────────────── */
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    handleSave();
+  });
+
+  redownloadBtn.addEventListener("click", function () {
+    if (!lastDataUrl) return;
+    const data = getFormData();
+    triggerDownload(lastDataUrl, buildFilename(data));
+  });
+
+  document.querySelectorAll(".swatch").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".swatch").forEach(function (b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      currentTheme = btn.dataset.theme;
+      renderPreview();
+    });
+  });
+
+  document.querySelectorAll(".seg button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".seg button").forEach(function (b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      currentRole = btn.dataset.role;
+      renderPreview();
+    });
+  });
+
+  [groupInput, yearInput, nameInput, item1, item2, item3].forEach(function (el) {
+    el.addEventListener("input", renderPreview);
+  });
+
+  // 첫 그리기 → 웹폰트 준비되면 다시 그리기
+  renderPreview();
+  ensureFonts();
+})();
+</script>
+</body>
+</html>
