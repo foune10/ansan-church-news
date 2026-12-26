@@ -617,7 +617,8 @@
       accent: "#8C6A2F",
       date: "#7B6D59",
       watermark: "rgba(140, 106, 47, 0.055)",
-      cardGlow: "rgba(255, 255, 255, 0.65)",
+      cardGlow: "rgba(255, 255, 255, 0.55)",
+      glowFade: "rgba(255, 255, 255, 0)",
       chipBg: "rgba(140, 106, 47, 0.10)"
     },
     navy: {
@@ -632,6 +633,7 @@
       date: "#A7B0C0",
       watermark: "rgba(213, 177, 106, 0.07)",
       cardGlow: "rgba(227, 193, 123, 0.10)",
+      glowFade: "rgba(227, 193, 123, 0)",
       chipBg: "rgba(227, 193, 123, 0.14)"
     },
     olive: {
@@ -646,6 +648,7 @@
       date: "#A5B0A4",
       watermark: "rgba(201, 174, 116, 0.07)",
       cardGlow: "rgba(222, 194, 136, 0.09)",
+      glowFade: "rgba(222, 194, 136, 0)",
       chipBg: "rgba(222, 194, 136, 0.13)"
     }
   };
@@ -763,7 +766,7 @@
     // 2. 가운데 은은한 빛
     const rad = c.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H * 0.45, W * 0.52);
     rad.addColorStop(0, t.cardGlow);
-    rad.addColorStop(1, "rgba(0,0,0,0)");
+    rad.addColorStop(1, t.glowFade || "rgba(255,255,255,0)");
     c.fillStyle = rad;
     c.fillRect(0, 0, W, H);
 
