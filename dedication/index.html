@@ -624,7 +624,7 @@
         </div>
 
         <p class="helper">
-          버튼을 누르면 1920×1080 가로 헌신서 이미지가 만들어집니다. 휴대폰에서는 공유 시트가 열리니 <strong>‘이미지 저장’</strong>을 고르면 갤러리에 저장되고, 동시에 입력 내용과 이미지가 안산교회 취합 표로 전송됩니다.
+          버튼을 누르면 1920×1080 가로 헌신서 이미지가 만들어집니다. 휴대폰에서는 공유 시트가 열리니 <strong>‘이미지 저장’</strong>을 고르면 갤러리에 저장되고, 동시에 입력 내용이 안산교회 취합 표로 전송됩니다.
         </p>
       </form>
     </div>
@@ -1207,7 +1207,7 @@
     textEl.textContent = text;
   }
 
-  async function sendToDrive(data, filename, dataUrl) {
+  async function sendToSheet(data, filename) {
     const url = getAppsScriptUrl();
     if (!url) return { linked: false };
 
@@ -1223,8 +1223,7 @@
       item3: data.items[2] || "",
       phrase: buildPhrase(data),
       theme: data.theme,
-      fileName: filename,
-      imageBase64: dataUrl.split(",")[1] || ""
+      fileName: filename
     };
 
     const controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
@@ -1315,11 +1314,11 @@
       lastDataUrl = dataUrl;
       redownloadBtn.hidden = false;
 
-      // ① 구글 드라이브·시트 전송은 곧바로 시작 (공유 결과와 무관하게 진행)
+      // ① 취합 시트 전송은 곧바로 시작 (공유 결과와 무관하게 진행, 이미지 PNG는 보내지 않음)
       const linked = !!getAppsScriptUrl();
-      const uploadPromise = sendToDrive(data, filename, dataUrl);
+      const uploadPromise = sendToSheet(data, filename);
       if (linked) {
-        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "구글 드라이브로 전송 중…", "");
+        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "취합 표로 전송 중…", "");
       }
 
       // ② 이미지 저장: Web Share API 우선 → 미지원 시 다운로드
@@ -1355,7 +1354,7 @@
         setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "연동 전 — 이미지 저장만 완료됨", "warn");
         statusBox.className = "status-box warn";
       } else if (up.ok) {
-        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "구글 드라이브·취합 표에 저장되었습니다.", "ok");
+        setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "안산교회 취합 표에 저장되었습니다.", "ok");
         statusBox.className = "status-box ok";
       } else {
         setLine(uploadStatusLine, uploadStatusBadge, uploadStatusText, "취합", "전송 실패(" + up.error + ") — 이미지는 저장되었습니다. 잠시 후 다시 시도해 주세요.", "err");
